@@ -65,6 +65,7 @@ priority, and the remux profiles avoid special editions where asked.
 | `23.htb-remux-files-below-same-resolution-encodes.sql` | Deliberate change: in the Quality, Balanced and Efficient profiles, a remux file ranks just below the encodes of its resolution, not below SDTV, so a DVD or lower resolution can't replace it (Steven's choice, 2026-11-13). No scores change |
 | `24.htb-theatrical-cut-labels.sql` | Fix and deliberate change: "Theatrical Cut" now counts as theatrical, and "Theatrical" scores 24,500 on both Prefer Theatrical profiles (Steven's choice, 2026-11-13) |
 | `25.htb-retire-better-theatricals.sql` | Deliberate change: "Better Theatricals" scores 0. Radarr never applied it to a release (Steven's choice, 2026-11-13) |
+| `26.htb-upstream-batch-2-fixes-and-bans.sql` | Deliberate change: batch 2 of the upstream review (Dictionarry ops 382 to 430). LACTATO and TOSSATO banned, Full Disc, German DL, Atmos and 540p fixes, pattern tidy, and QxR, TAoE, XEBEC and DUSKLiGHT on 2160p Efficient (Steven's choice, 2026-12-04). No scores change |
 
 Later files are HTB changes, written in git or exported from the v2 UI.
 

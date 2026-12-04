@@ -463,6 +463,28 @@ Each was measured on every library file and against 75 saved searches before it 
   never applied to a release (0 of 6,348 saved). Per-movie theatrical preference is the Prefer
   Theatrical profiles. Almost Famous drops 1,000; no decision changes. Steven's choice on
   2026-11-13.
+- `26.htb-upstream-batch-2-fixes-and-bans.sql`: batch 2 of the upstream review, from Dictionarry
+  v2 ops 382 to 430 (head `49395e5`). Steven chose these on 2026-12-04:
+  - LACTATO and TOSSATO join Banned Language Groups. MAMA and VECTOR are already banned in every
+    profile, so their move between ban formats is left out.
+  - Pattern fixes: Full Disc stops matching "PAL" inside words (Palm Springs, Pale Rider), German
+    DL skips "WEB DL" and "WEB.DL", Atmos needs a word end ("Atmosphere" stops scoring Atmos), and
+    540p counts as 576p. Plus upstream's no-behavior-change tidy of nine patterns, so later
+    upstream pattern updates still apply here.
+  - 2160p Efficient only: the QxR and TAoE formats (and HTB's QxR WEBs and TAoE WEBs) match member
+    groups after the year or season tag and skip HONE, and XEBEC and DUSKLiGHT join
+    `1080p WEB-DL HEVC Tier 1`.
+  - Two differences from upstream, both measured on the library: Full Disc keeps `MPEG-2` with its
+    hyphen, because upstream's `MPEG[-]?2` matches the `[MPEG2]` tag in the Arrs' file names and
+    would ban 15 DVD and Raw-HD files. And the 2160p WEB-DL (Efficient) QxR and TAoE guard uses
+    the Sonarr regex on Sonarr, because upstream's Radarr regex matches episode titles such as
+    "Ghost in the Machines" (107 files).
+  - Not taken: upstream's codec simplification (it would ban the HEVC WEB-DLs op 15 allows) and
+    the Theatrical negation removal (op 24). Held for later: Blu-ray tier groups, UHD exceptions,
+    WEB-DL tiebreakers and the WEBRip streaming change.
+  - It adds 19 custom format tests (v2 Testing tab). No scores change. Measured read-only on
+    2026-12-04: 69 Sonarr 540p WEB-DL files gain 10,000, two episodes with Atmos words in their
+    titles lose 400 (no release on the indexers for either), and no file becomes banned.
 
 Known differences from live at the parity check, all accepted. v2's own drift check against
 production Radarr and Sonarr confirmed them on 2026-10-18 at commit `c6b65c7`. The cutover sync

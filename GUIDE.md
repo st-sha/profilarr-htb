@@ -480,11 +480,22 @@ Each was measured on every library file and against 75 saved searches before it 
     the Sonarr regex on Sonarr, because upstream's Radarr regex matches episode titles such as
     "Ghost in the Machines" (107 files).
   - Not taken: upstream's codec simplification (it would ban the HEVC WEB-DLs op 15 allows) and
-    the Theatrical negation removal (op 24). Held for later: Blu-ray tier groups, UHD exceptions,
-    WEB-DL tiebreakers and the WEBRip streaming change.
+    the Theatrical negation removal (op 24). Held for later: Blu-ray tier groups and UHD
+    exceptions. The WEB-DL tiebreakers followed in op 27.
   - It adds 19 custom format tests (v2 Testing tab). No scores change. Measured read-only on
     2026-12-04: 69 Sonarr 540p WEB-DL files gain 10,000, two episodes with Atmos words in their
     titles lose 400 (no release on the indexers for either), and no file becomes banned.
+- `27.htb-upstream-batch-3-web-dl-tiebreakers.sql`: upstream's WEB-DL tiebreakers (Dictionarry ops
+  407, 411, 415 to 417, 423 to 425, 428). ALLEYESONME, CHORTLE, FIEND and SWEY join WEB-DL Tier 3
+  (+60), HHWEB moves from Tier 3 to Tier 4 (-20), and BTN leaves WEB-DL Tier 4 (-40), because BTN
+  is a tracker tag rather than a WEB-DL group. Its other tier entries stay. Amazon, Movies Anywhere,
+  Netflix and iTunes Enhancement stop applying to Radarr WEBRips; the rest of upstream 423 (deleting
+  three enhancement formats) is not taken. Measured read-only on 2026-12-04 and 2026-12-05: 1,933
+  BTN-tagged Sonarr episodes drop 40 (many were Steven's interactive picks, such as Unsolved
+  Mysteries S14 and Veronica Mars S01), 94 files gain 60 and 61 HHWEB files drop 20. Searches of
+  the 14 movies and 529 episodes whose score drops found no new upgrade. Steven took it in full on
+  2026-12-05, knowing those BTN packs become easier to replace later. No scores change. Seven
+  custom format tests.
 
 Known differences from live at the parity check, all accepted. v2's own drift check against
 production Radarr and Sonarr confirmed them on 2026-10-18 at commit `c6b65c7`. The cutover sync

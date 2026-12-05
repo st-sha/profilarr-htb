@@ -23,8 +23,8 @@
 --     regex matches episode titles such as "Ghost in the Machines" (107 library files).
 --   - 2160p Efficient only: XEBEC and DUSKLiGHT join 1080p WEB-DL HEVC Tier 1 (382, 383).
 -- Not taken: upstream's codec simplification (conflicts with op 15), the Theatrical negation
---   removal (conflicts with op 24). Held: Blu-ray tier groups, UHD exceptions, WEB-DL
---   tiebreakers, WEBRip streaming changes, Disney+ Enhancement, tidy-only deletions.
+--   removal (conflicts with op 24). Held: Blu-ray tier groups, UHD exceptions, Disney+
+--   Enhancement, tidy-only deletions. The WEB-DL tiebreakers and WEBRip streaming change are op 27.
 -- No score changes. Custom format tests at the end document the intended matches.
 
 INSERT INTO tags (name) VALUES ('Release Group') ON CONFLICT (name) DO NOTHING;

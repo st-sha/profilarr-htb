@@ -66,6 +66,7 @@ priority, and the remux profiles avoid special editions where asked.
 | `24.htb-theatrical-cut-labels.sql` | Fix and deliberate change: "Theatrical Cut" now counts as theatrical, and "Theatrical" scores 24,500 on both Prefer Theatrical profiles (Steven's choice, 2026-11-13) |
 | `25.htb-retire-better-theatricals.sql` | Deliberate change: "Better Theatricals" scores 0. Radarr never applied it to a release (Steven's choice, 2026-11-13) |
 | `26.htb-upstream-batch-2-fixes-and-bans.sql` | Deliberate change: batch 2 of the upstream review (Dictionarry ops 382 to 430). LACTATO and TOSSATO banned, Full Disc, German DL, Atmos and 540p fixes, pattern tidy, and QxR, TAoE, XEBEC and DUSKLiGHT on 2160p Efficient (Steven's choice, 2026-12-04). No scores change |
+| `27.htb-upstream-batch-3-web-dl-tiebreakers.sql` | Deliberate change: upstream's WEB-DL tiebreakers. ALLEYESONME, CHORTLE, FIEND and SWEY join WEB-DL Tier 3, HHWEB moves to Tier 4, BTN leaves Tier 4, and streaming enhancements skip Radarr WEBRips (Steven's choice, 2026-12-05). No scores change |
 
 Later files are HTB changes, written in git or exported from the v2 UI.
 
